@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具点赞投票</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        neutral: '#F5F7FA',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .vote-btn-hover {
+                transition: all 0.3s ease;
+            }
+            .vote-btn-hover:hover {
+                transform: translateY(-2px);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans text-dark">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-thumbs-up text-primary text-2xl"></i>
+                <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-primary">AI工具点赞投票</h1>
+            </div>
+            <div class="text-gray-500">
+                <span id="total-votes" class="font-medium">总投票数: 0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 说明文字 -->
+        <div class="bg-white rounded-lg p-6 mb-8 card-shadow">
+            <h2 class="text-xl font-semibold mb-2">投票说明</h2>
+            <p class="text-gray-600">
+                欢迎参与AI工具点赞投票！请浏览下方的AI工具列表，为您喜欢或认为有价值的工具点赞。
+                每个工具每人只能点赞一次，点赞后会实时更新点赞数量。
+            </p>
+        </div>
+
+        <!-- AI工具卡片列表 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="ai-tools-container">
+
+            <!-- AI工具卡片 1 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="1">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI快速组织培训">AI快速组织培训</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">通过AI助力需求访谈、需求问卷调研、培训方案、训后分析等22个标准流程的效率提升</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="http://10.32.97.15:9300/my-task/ai-manage/survey-question" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(1)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-1">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 2 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="2">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI工具集">AI工具集</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">
+                        以项目工作流和岗位工作内容为主线，聚合图文分析、个人知识库、PPT生成等多个AI/效率工具，提供更加便利的查找路径（手机号登录后查看）</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://zdjsai.53ai.com/index" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(2)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-2">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 3 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="3">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="施工方案智能审核">施工方案智能审核</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">实现14大方案类型完整性、合规性、编制依据准确性、上下文一致性、经济性等六大维度的审核</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://ai-fangan.pinming.cn/#/invite?inviteCode=ZDk0NWIxZGUtOTYxOC00NTM4LWFlOTgtMGZkMDJkMTYwNDIx"
+                            target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(3)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-3">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 4 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="4">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI查规范、图集">AI查规范、图集</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3"> AI
+                        查规范、查图集功能是针对建筑行业检索效率低、信息不准确的痛点打造的核心能力，依托建筑行业专属大模型和动态更新的专业知识库，实现全维度智能检索：
+                        AI 查规范
+                        覆盖超 10000 本国标、行标、地标等建筑行业规范，采用 “标准代号 + 条文编码” 双重检索机制，支持模糊搜索、跨条文关联跳转，输...</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="http://10.32.97.15:9300/my-task/ai-manage/designAssistant" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(4)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-4">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 5 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="5">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI合同审查">AI合同审查</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">1、识别合同中收款条件、验收条件等相关内容，自动回填到数字化管理平台表单
+                        2、识别项目管理人员违约责任等17项风险，并告知判断理由</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://www.coze.cn/s/vVyxBcsCeyA/" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(5)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-5">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 6 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="6">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="建设午讯">建设午讯</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">利用RPA+AI,抓取实时内容并及时推送蓝信，核心涵盖 4 大板块：
+                        行业头条：整合时政新闻 + 半导体、低空经济等主营业务方向主流公众号最新资讯；
+                        建设朋友圈：实时同步中电二 / 三 / 四、电子云、柏诚、十一科技等公众号动态，跟踪合作客户信用变动；
+                        今日推荐：精选各类 AI / 效率提升工具，助...</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="http://39.97.62.115/20251205.html" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(6)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-6">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 7 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="7">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI一键生成入库单">AI一键生成入库单</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">上传供方到货单，一键生成中电建设标准格式入库单及对账单</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://www.coze.cn/store/agent/7580189553139630122?bot_id=true" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(7)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-7">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 8 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="8">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI安全隐患排查">AI安全隐患排查</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">上传图片，自动识别隐患内容、法规依据，给出整改建议</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://www.doubao.com/chat/new/local_1551381082532023" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(8)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-8">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 9 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="9">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI+项目协同管理">AI+项目协同管理</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">
+                        AI+项目协同管理融合待办事项、超期提醒、知识库、会议记录等多个，可拆解项目需求任务，实现多人协同跟进、可利用AI预判进度风险并动态调配资源，同时融合多个效率工具，打破多工具信息壁垒实现数据互通，提升团队人工协调的效率。目前已成功应用的场景—项目总控计划
+                    </p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="http://10.32.1.178/platform" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(9)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-9">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 10 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="10">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AIDC设计智能计算器">AIDC设计智能计算器</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">
+                        通过人工智能技术和机电专业计算工具整合，优化设计流程，提升计算效率，降低经验门槛。该工具不仅为设计师提供智能化的计算支持，还特别针对以下痛点提出了创新性解决方案：
+                        1、智能辅助缺乏经验的新人设计师和项目现场工程师
+                        通过AI技术内置专家经验模型，工具能够自动分析新员工输入的计算参数和结果，实时判断其合...</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="http://10.32.97.15:9300/deepseek_html.html" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(10)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-10">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 11 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="11">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="黑联供方探针">黑联供方探针</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">
+                        1、黑名单快速筛查：在输入框中输入一家或多家供应商名称，智能体将率先依据标准机制，迅速确认这些公司是否在黑名单库中，有效规避潜在风险。
+                        2、关联关系深度剖析：AI对非黑名单的供应商进行关联关系深度分析，并清晰呈现关联详情与成因。</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://zdjsai.53ai.com/index/chat?agent_id=926" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(11)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-11">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 12 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="12">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI生成技术标">AI生成技术标</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">
+                        主要分为三个智能体，辅助生成标书内容：1、上传标书自动生成四级目录；2、上传目录自动生成该目录的主要内容提示词；3、根据目录与提示词，自动生成标书内容</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="http://10.32.97.15:9300/tender-management" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(12)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-12">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 13 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="13">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="BIM深化设计功能插件">BIM深化设计功能插件</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">一款智能Revit插件，通过自然语言交互实现代码自动生成，显著降低开发难度，提升设计效率。</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://www.capcut.cn/share/7581316979957536062?t=1" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(13)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-13">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI工具卡片 14 -->
+            <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover" data-id="14">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-dark truncate" title="AI+文档自动整理">AI+文档自动整理</h3>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            点赞数: <span class="vote-count">0</span>
+                        </span>
+                    </div>
+
+                    <p class="text-gray-600 mb-6 line-clamp-3">这是一款需要下载到本地的AI文件管理工具，核心功能围绕智能整理展开且细节丰富，具体补充如下：
+                        智能分类更灵活：不仅能自动分析文档、图片等多类型文件内容并批量归类到对应文件夹，还支持自定义提示词设置整理规则，也可自主选择移动或复制文件的整理模式，若对结果不满意还能反复调整关键词重新整理。
+                        重命名高效精...</p>
+
+                    <div class="flex justify-between items-center">
+                        <a href="https://fileneatai.com/?lang=zh-cn" target="_blank"
+                            class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                            <i class="fa fa-external-link mr-2"></i>
+                            查看详情
+                        </a>
+
+                        <button
+                            class="vote-btn bg-primary text-white px-4 py-2 rounded-lg vote-btn-hover flex items-center"
+                            onclick="vote(14)">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span id="vote-text-14">点赞</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">AI工具点赞投票系统</p>
+            <p class="text-gray-400 text-sm">© 2025 AI工具评选委员会 版权所有</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // ===== 配置 =====
+        const supabaseUrl = 'https://hstatmenmijtgphypxma.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzdGF0bWVubWlqdGdwaHlweG1hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUxOTg5NTYsImV4cCI6MjA4MDc3NDk1Nn0.l4SK7kopttlT81eQau92gHps2-evTBZL9Uq_OJzppzI'
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey)
+
+        // ===== 页面加载时拉取投票数据 =====
+        async function loadVotes() {
+            const { data, error } = await supabase.from('ai_tools').select('*')
+            if (error) return console.error(error)
+
+            data.forEach(tool => {
+                const card = document.querySelector(`[data-id="${tool.id}"]`)
+                if (card) card.querySelector('.vote-count').textContent = tool.votes
+            })
+            updateTotalVotes()
+        }
+
+        // ===== 点赞 =====
+        async function vote(toolId) {
+            if (localStorage.getItem(`voted_${toolId}`)) return alert('您已为该工具点过赞！')
+
+            const { error } = await supabase.from('ai_tools').rpc('increment_votes', { tool_id: toolId })
+            if (error) return alert('点赞失败，稍后再试')
+
+            // UI +1
+            const card = document.querySelector(`[data-id="${toolId}"]`)
+            const count = card.querySelector('.vote-count')
+            count.textContent = +count.textContent + 1
+
+            // 按钮变灰
+            const btn = card.querySelector('.vote-btn')
+            btn.classList.replace('bg-primary', 'bg-gray-400')
+            btn.disabled = true
+            btn.querySelector('span').textContent = '已点赞'
+
+            localStorage.setItem(`voted_${toolId}`, '1')
+            updateTotalVotes()
+            showToast('点赞成功！')
+        }
+
+        // ===== 更新总投票数 =====
+        function updateTotalVotes() {
+            const arr = [...document.querySelectorAll('.vote-count')].map(el => +el.textContent)
+            document.getElementById('total-votes').textContent = `总投票数: ${arr.reduce((a, b) => a + b, 0)}`
+        }
+
+        // ===== 恢复“已点赞”状态 =====
+        function initVotedState() {
+            for (let i = 1; i <= 14; i++) {
+                if (!localStorage.getItem(`voted_${i}`)) continue
+                const btn = document.querySelector(`[data-id="${i}"] .vote-btn`)
+                if (btn) {
+                    btn.classList.replace('bg-primary', 'bg-gray-400')
+                    btn.disabled = true
+                    btn.querySelector('span').textContent = '已点赞'
+                }
+            }
+        }
+
+        // ===== 轻提示 =====
+        function showToast(msg) {
+            const t = document.createElement('div')
+            t.className = 'fixed bottom-6 right-6 bg-dark text-white px-4 py-2 rounded shadow-lg'
+            t.textContent = msg
+            document.body.appendChild(t)
+            setTimeout(() => t.remove(), 3000)
+        }
+
+        // ===== 入口 =====
+        document.addEventListener('DOMContentLoaded', () => {
+            loadVotes()
+            initVotedState()
+        })
+    </script>
+</body>
+
+</html>
